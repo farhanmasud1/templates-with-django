@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature - {{location}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        {% if temp > 30 %}
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ff4757 100%);
+        }
+        .weather-card {
+            background: linear-gradient(180deg, rgba(255,107,53,0.9) 0%, rgba(255,71,87,0.9) 100%);
+        }
+        {% elif temp > 25 %}
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #ffa502 0%, #ff6348 50%, #ff7f50 100%);
+        }
+        .weather-card {
+            background: linear-gradient(180deg, rgba(255,165,2,0.9) 0%, rgba(255,99,72,0.9) 100%);
+        }
+        {% elif temp > 20 %}
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #2ed573 0%, #7bed9f 50%, #26de81 100%);
+        }
+        .weather-card {
+            background: linear-gradient(180deg, rgba(46,213,115,0.9) 0%, rgba(39,222,129,0.9) 100%);
+        }
+        {% else %}
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #1e90ff 0%, #70a1ff 50%, #3742fa 100%);
+        }
+        .weather-card {
+            background: linear-gradient(180deg, rgba(30,144,255,0.9) 0%, rgba(55,66,250,0.9) 100%);
+        }
+        {% endif %}
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .temp-display {
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-main min-h-screen flex items-center justify-center p-4">
+    
+    <div class="w-full max-w-md">
+        <!-- Main Weather Card -->
+        <div class="weather-card rounded-3xl shadow-2xl overflow-hidden animate-pulse-slow">
+            
+            <!-- Header -->
+            <div class="p-8 text-center text-white">
+                <div class="flex justify-center mb-4">
+                    {% if temp > 30 %}
+                    <i class="fas fa-fire text-6xl animate-float"></i>
+                    {% elif temp > 25 %}
+                    <i class="fas fa-sun text-6xl animate-float"></i>
+                    {% elif temp > 20 %}
+                    <i class="fas fa-cloud-sun text-6xl animate-float"></i>
+                    {% else %}
+                    <i class="fas fa-snowflake text-6xl animate-float"></i>
+                    {% endif %}
+                </div>
+                
+                <h1 class="text-2xl font-light tracking-wider mb-2">
+                    <i class="fas fa-map-marker-alt mr-2"></i>{{location}}
+                </h1>
+                
+                <!-- Temperature Display -->
+                <div class="temp-display">
+                    <span class="text-8xl font-bold">{{temp}}</span>
+                    <span class="text-4xl font-light">°C</span>
+                </div>
+                
+                <!-- Weather Status -->
+                <div class="mt-6 glass-effect inline-block px-6 py-3 rounded-full">
+                    {% if temp > 30 %}
+                    <p class="text-xl font-semibold">
+                        <i class="fas fa-thermometer-full mr-2"></i>Too Hot Outside!
+                    </p>
+                    {% elif temp > 25 %}
+                    <p class="text-xl font-semibold">
+                        <i class="fas fa-thermometer-three-quarters mr-2"></i>Warm Weather
+                    </p>
+                    {% elif temp > 20 %}
+                    <p class="text-xl font-semibold">
+                        <i class="fas fa-thermometer-half mr-2"></i>Comfortable
+                    </p>
+                    {% else %}
+                    <p class="text-xl font-semibold">
+                        <i class="fas fa-thermometer-quarter mr-2"></i>Cold Weather
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Additional Info Section -->
+            <div class="bg-white/10 backdrop-blur-sm px-8 py-6">
+                <div class="flex justify-around text-white text-center">
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-tint text-2xl mb-2 opacity-80"></i>
+                        <span class="text-sm opacity-70">Humidity</span>
+                        <span class="font-semibold">65%</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-wind text-2xl mb-2 opacity-80"></i>
+                        <span class="text-sm opacity-70">Wind</span>
+                        <span class="font-semibold">12 km/h</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-cloud text-2xl mb-2 opacity-80"></i>
+                        <span class="text-sm opacity-70">Condition</span>
+                        <span class="font-semibold">
+                            {% if temp > 30 %}Sunny{% elif temp > 25 %}Clear{% elif temp > 20 %}Partly Cloudy{% else %}Cloudy{% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Temperature Scale -->
+            <div class="px-8 py-4 bg-black/10">
+                <div class="flex justify-between text-white/80 text-xs uppercase tracking-widest">
+                    <span><i class="fas fa-arrow-down mr-1"></i>Min</span>
+                    <span class="text-center">
+                        <i class="fas fa-temperature-low mr-1"></i>
+                        {% if temp > 30 %}Hot
+                        {% elif temp > 25 %}Warm
+                        {% elif temp > 20 %}Mild
+                        {% else %}Cold{% endif %}
+                    </span>
+                    <span><i class="fas fa-arrow-up mr-1"></i>Max</span>
+                </div>
+                <div class="mt-2 h-2 bg-white/20 rounded-full overflow-hidden">
+                    <div class="h-full bg-white rounded-full transition-all duration-1000" style="width: {% if temp > 30 %}90%{% elif temp > 25 %}70%{% elif temp > 20 %}50%{% else %}30%{% endif %}"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Message -->
+        <div class="mt-8 text-center">
+            <p class="text-white/80 text-sm font-light">
+                {% if temp > 30 %}
+                <i class="fas fa-exclamation-triangle mr-2"></i>Stay hydrated and avoid prolonged sun exposure
+                {% elif temp > 25 %}
+                <i class="fas fa-sun mr-2"></i>Perfect weather for outdoor activities
+                {% elif temp > 20 %}
+                <i class="fas fa-smile mr-2"></i>Enjoy the pleasant weather
+                {% else %}
+                <i class="fas fa-mitten mr-2"></i>Don't forget to bundle up!
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    
+</body>
+</html>
